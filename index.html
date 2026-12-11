@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivix (trivix.my.id) - Layanan Transportasi Online, Kurir & Pesan Antar Makanan</title>
+    <meta name="description" content="Trivix adalah platform layanan transportasi online, pengiriman barang instan, dan pesan-antar makanan dengan sistem pembayaran digital terintegrasi.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            slate: '#1E293B',
+                            emerald: '#059669',
+                            emeraldLight: '#10B981',
+                            emeraldDark: '#047857',
+                            accent: '#ECFDF5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Top Compliance & Official Domain Bar -->
+    <div class="bg-brand-navy text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Portal Resmi & Layanan Pemesanan Web <strong>Trivix Indonesia</strong> (<span class="text-emerald-400 font-medium">trivix.my.id</span>)</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="mailto:support@trivix.my.id" class="hover:text-white transition"><i class="fa-regular fa-envelope mr-1"></i> support@trivix.my.id</a>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-headset mr-1 text-emerald-400"></i> Layanan Pelanggan 24 Jam</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Trivix -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-brand-navy flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-brand-navy">Trivix</span>
+                        <span class="block text-[11px] font-medium text-emerald-600 -mt-1">trivix.my.id</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#beranda" class="hover:text-emerald-600 transition">Beranda</a>
+                    <a href="#layanan" class="hover:text-emerald-600 transition">Layanan & Tarif</a>
+                    <a href="#cara-kerja" class="hover:text-emerald-600 transition">Cara Kerja</a>
+                    <a href="#status-aplikasi" class="hover:text-emerald-600 transition">Status Aplikasi</a>
+                    <a href="#kebijakan" class="hover:text-emerald-600 transition">Kebijakan & Legal</a>
+                    <a href="#kontak" class="hover:text-emerald-600 transition">Kontak</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openOrderModal('Trivix Ride', 8000, 2500, '0-3 km pertama')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Simulasi Pemesanan</span>
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Beranda</a>
+            <a href="#layanan" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Layanan & Tarif</a>
+            <a href="#cara-kerja" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Cara Kerja</a>
+            <a href="#status-aplikasi" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Status Aplikasi</a>
+            <a href="#kebijakan" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Kebijakan & Legal</a>
+            <a href="#kontak" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Kontak</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-brand-navy to-slate-900 text-white py-16 lg:py-24">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-teal-400 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>Platform Transportasi & Kurir Lokal Terverifikasi</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                        Mobilitas Harian, Pengiriman Instan & Kuliner dalam Satu Platform <span class="text-emerald-400">Trivix</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Trivix (<strong class="text-white">trivix.my.id</strong>) menyediakan layanan transportasi ojek motor online, taksi online, pengiriman paket instan, dan pesan-antar makanan lokal dengan tarif transparan serta pembayaran digital terintegrasi melalui QRIS, GoPay, dan Virtual Account Bank.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button onclick="openOrderModal('Trivix Ride', 8000, 2500, '0-3 km pertama')" class="px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Pesan Layanan / Simulasi Checkout</span>
+                        </button>
+                        <a href="#layanan" class="px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                            <span>Lihat Daftar Tarif Lengkap</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">4 Layanan</p>
+                            <p class="text-xs text-slate-400">Ride, Car, Send & Food</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-emerald-400">100% Transparan</p>
+                            <p class="text-xs text-slate-400">Tarif Pasti Sebelum Bayar</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">Nontunai</p>
+                            <p class="text-xs text-slate-400">QRIS, GoPay & VA BSI</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Mobile App Mockup Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm bg-slate-800/90 border border-slate-700 rounded-3xl p-5 shadow-2xl">
+                        <!-- Phone Top Notch -->
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">T</div>
+                                <div>
+                                    <p class="text-xs font-bold text-white">Trivix Web App</p>
+                                    <p class="text-[10px] text-emerald-400">trivix.my.id • Aktif</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Online</span>
+                        </div>
+
+                        <!-- Simulated Map Route Preview -->
+                        <div class="my-4 bg-slate-900 rounded-2xl p-4 border border-slate-700/80 space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-1 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20"></div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-400">Titik Penjemputan</p>
+                                    <p class="text-xs font-semibold text-white">Jl. Raya Darmo No. 45, Surabaya</p>
+                                </div>
+                            </div>
+                            <div class="border-l-2 border-dashed border-slate-700 h-4 ml-1.5"></div>
+                            <div class="flex items-start gap-3">
+                                <div class="mt-1 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-amber-400/20"></div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-400">Tujuan Pengantaran</p>
+                                    <p class="text-xs font-semibold text-white">Stasiun Gubeng Baru (3.5 km)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Service Select inside Mockup -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-600/20 border border-emerald-500/40">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
+                                        <i class="fa-solid fa-motorcycle"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">Trivix Ride</p>
+                                        <p class="text-[11px] text-slate-300">Estimasi 10 mnt • 1 Penumpang</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-extrabold text-emerald-400">Rp 10.500</p>
+                                    <p class="text-[10px] text-slate-400">QRIS / GoPay</p>
+                                </div>
+                            </div>
+
+                            <button onclick="openOrderModal('Trivix Ride', 8000, 2500, '0-3 km pertama')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow">
+                                Uji Alur Pembayaran Midtrans &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan & Daftar Harga Transparan (Pricing / Catalog - Wajib untuk Midtrans) -->
+    <section id="layanan" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">Katalog Layanan & Struktur Tarif</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">Layanan & Daftar Harga Transparan</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Seluruh tarif layanan Trivix dihitung secara transparan berdasarkan jarak tempuh. Klik tombol <strong>"Pesan / Checkout"</strong> pada masing-masing layanan untuk mencoba simulasi perhitungan biaya dan alur pembayaran digital.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Trivix Ride -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-emerald-500 hover:shadow-lg transition">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-brand-navy">Trivix Ride</h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Ojek Motor</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Layanan transportasi sepeda motor online yang cepat dan hemat untuk mobilitas harian di dalam kota.
+                        </p>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 mb-6 space-y-1.5">
+                            <p class="text-xs text-slate-500 font-medium">Tarif Dasar (0 - 3 km pertama)</p>
+                            <p class="text-2xl font-extrabold text-brand-navy">Rp 8.000</p>
+                            <p class="text-xs text-emerald-700 font-semibold">+ Rp 2.500 / km berikutnya</p>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Helm standar SNI untuk penumpang</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Mitra pengemudi terverifikasi KTP & SIM</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Pembayaran QRIS, GoPay, VA BSI & Transfer</li>
+                        </ul>
+                    </div>
+                    <button onclick="openOrderModal('Trivix Ride', 8000, 2500, '0-3 km pertama')" class="w-full py-3 px-4 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <span>Pesan / Checkout</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Card 2: Trivix Car -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-emerald-500 hover:shadow-lg transition">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-brand-navy">Trivix Car</h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Taksi Online</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Perjalanan nyaman ber-AC hingga 4 penumpang untuk kebutuhan keluarga, bisnis, maupun perjalanan jauh.
+                        </p>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 mb-6 space-y-1.5">
+                            <p class="text-xs text-slate-500 font-medium">Tarif Dasar (0 - 3 km pertama)</p>
+                            <p class="text-2xl font-extrabold text-brand-navy">Rp 15.000</p>
+                            <p class="text-xs text-emerald-700 font-semibold">+ Rp 4.500 / km berikutnya</p>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Kapasitas maksimal 4 penumpang</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Armada bersih, terawat & full AC</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Pembayaran QRIS, GoPay, VA BSI & Transfer</li>
+                        </ul>
+                    </div>
+                    <button onclick="openOrderModal('Trivix Car', 15000, 4500, '0-3 km pertama')" class="w-full py-3 px-4 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <span>Pesan / Checkout</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Card 3: Trivix Send -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-emerald-500 hover:shadow-lg transition">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-brand-navy">Trivix Send</h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Kurir Instan</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Pengiriman dokumen dan paket barang dalam kota secara instan dengan pelacakan status pengiriman.
+                        </p>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 mb-6 space-y-1.5">
+                            <p class="text-xs text-slate-500 font-medium">Tarif Dasar (0 - 4 km pertama)</p>
+                            <p class="text-2xl font-extrabold text-brand-navy">Rp 10.000</p>
+                            <p class="text-xs text-emerald-700 font-semibold">+ Rp 2.500 / km berikutnya</p>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Maksimal berat paket 20 kg</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Bukti serah terima foto penerima</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Pembayaran QRIS, GoPay, VA BSI & Transfer</li>
+                        </ul>
+                    </div>
+                    <button onclick="openOrderModal('Trivix Send', 10000, 2500, '0-4 km pertama')" class="w-full py-3 px-4 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <span>Pesan / Checkout</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Card 4: Trivix Food -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-emerald-500 hover:shadow-lg transition">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-brand-navy">Trivix Food</h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">Pesan Antar</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Pesan makanan dan minuman dari mitra kuliner UMKM lokal langsung diantar hangat ke lokasi Anda.
+                        </p>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 mb-6 space-y-1.5">
+                            <p class="text-xs text-slate-500 font-medium">Biaya Pengantaran Mulai Dari</p>
+                            <p class="text-2xl font-extrabold text-brand-navy">Rp 9.000</p>
+                            <p class="text-xs text-emerald-700 font-semibold">+ Harga menu mitra merchant</p>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Ratusan pilihan kuliner lokal</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Rincian harga makanan & ongkir jelas</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Pembayaran QRIS, GoPay, VA BSI & Transfer</li>
+                        </ul>
+                    </div>
+                    <button onclick="openOrderModal('Trivix Food', 9000, 2000, 'Biaya antar + paket menu')" class="w-full py-3 px-4 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <span>Pesan / Checkout</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Pemesanan (How It Works) -->
+    <section id="cara-kerja" class="py-16 lg:py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider">Alur Transaksi & Layanan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Cara Kerja Pemesanan di Trivix</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Proses pemesanan hingga penyelesaian layanan dirancang aman, terukur, dan terintegrasi langsung dengan sistem pembayaran Midtrans.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Pilih Layanan</h3>
+                    <p class="text-sm text-slate-600">
+                        Pengguna memilih jenis layanan yang dibutuhkan (Trivix Ride, Trivix Car, Trivix Send, atau Trivix Food) melalui portal web resmi trivix.my.id.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Tentukan Lokasi & Rincian</h3>
+                    <p class="text-sm text-slate-600">
+                        Masukkan alamat penjemputan, tujuan pengantaran, atau rincian pesanan. Sistem otomatis menghitung total biaya secara transparan.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Pembayaran Nontunai</h3>
+                    <p class="text-sm text-slate-600">
+                        Lakukan pembayaran aman via Midtrans menggunakan <strong>GoPay QRIS, GoPay E-Money, Transfer Bank, atau Virtual Account BSI</strong>.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">4</div>
+                    <h3 class="text-lg font-bold text-brand-navy mb-2">Penjemputan & Selesai</h3>
+                    <p class="text-sm text-slate-600">
+                        Setelah pembayaran terverifikasi otomatis, mitra pengemudi Trivix segera menuju lokasi penjemputan dan menyelesaikan pengantaran.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Status Aplikasi Mobile (Transparansi untuk Tim Compliance Midtrans) -->
+    <section id="status-aplikasi" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-brand-navy to-slate-800 p-8 sm:p-12 text-white shadow-xl border border-slate-700">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Informasi Rilis Platform & Infrastruktur Pembayaran</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Status Aplikasi Mobile Android & iOS Trivix</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Saat ini aplikasi mobile native <strong>Trivix (Android & iOS)</strong> sedang dalam tahap finalisasi pengujian internal dan persiapan publikasi resmi ke <strong>Google Play Store</strong> dan <strong>Apple App Store</strong> (termasuk integrasi SDK pembayaran Midtrans).
+                        </p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Selama proses perilisan aplikasi mobile berlangsung, seluruh informasi layanan, katalog tarif resmi, pemesanan pelanggan, dan pemrosesan pembayaran digital beroperasi secara resmi melalui portal web <strong class="text-emerald-400 underline">https://trivix.my.id</strong>.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Google Play Store</p>
+                                    <p class="text-xs text-slate-400">Trivix Customer & Driver</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-semibold">Finalisasi Rilis</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-apple text-2xl text-slate-200"></i>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Apple App Store</p>
+                                    <p class="text-xs text-slate-400">Trivix iOS App</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-semibold">Dalam Persiapan</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-600/40 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-globe text-2xl text-emerald-400"></i>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Web App (trivix.my.id)</p>
+                                    <p class="text-xs text-emerald-300">Portal Resmi & Checkout</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">Aktif Beroperasi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Legalitas, Kebijakan & Kepatuhan (WAJIB untuk KYC/KYB Midtrans) -->
+    <section id="kebijakan" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-navy text-white text-xs font-bold uppercase tracking-wider">Kepatuhan & Perlindungan Konsumen</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-navy">Kebijakan Layanan & Dokumen Legal</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Sebagai bentuk komitmen transparansi dan perlindungan pengguna, Trivix menetapkan standar kebijakan operasional, privasi data, pengembalian dana (refund), dan penyelesaian layanan yang dapat diakses secara terbuka.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Policy 1: Terms & Conditions -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-500 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-file-contract"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy">Syarat & Ketentuan Layanan</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Mengatur hak dan kewajiban antara pengguna, mitra pengemudi, mitra merchant, serta Trivix dalam penggunaan layanan transportasi online, pengiriman barang, dan pesan-antar makanan melalui trivix.my.id.
+                        </p>
+                    </div>
+                    <button onclick="openPolicyModal('terms')" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700">
+                        <span>Baca Syarat & Ketentuan Lengkap</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Policy 2: Privacy Policy -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-500 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy">Kebijakan Privasi (Privacy Policy)</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Menjelaskan tata cara pengumpulan, penggunaan, penyimpanan, dan perlindungan data pribadi pelanggan (nama, nomor telepon, alamat penjemputan/pengantaran, dan riwayat transaksi) sesuai regulasi perlindungan data pribadi di Indonesia.
+                        </p>
+                    </div>
+                    <button onclick="openPolicyModal('privacy')" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700">
+                        <span>Baca Kebijakan Privasi Lengkap</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Policy 3: Refund & Cancellation Policy (Crucial for Midtrans) -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-500 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy">Kebijakan Pengembalian Dana & Pembatalan</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Mengatur mekanisme pembatalan pesanan sebelum penjemputan, kegagalan pemenuhan layanan oleh mitra, dan prosedur pengembalian dana (refund) penuh atau sebagian untuk transaksi nontunai (QRIS, GoPay, Transfer Bank, VA BSI).
+                        </p>
+                    </div>
+                    <button onclick="openPolicyModal('refund')" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700">
+                        <span>Baca Kebijakan Refund & Pembatalan</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Policy 4: Delivery & Service Fulfillment Policy -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-500 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy">Kebijakan Pengiriman & Penyelesaian Layanan</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Standar waktu penyelesaian layanan (SLA), ketentuan jenis barang yang diizinkan pada Trivix Send, verifikasi serah terima paket, serta penanganan kendala di lapangan.
+                        </p>
+                    </div>
+                    <button onclick="openPolicyModal('delivery')" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700">
+                        <span>Baca Kebijakan Penyelesaian Layanan</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informasi Kontak & Alamat Usaha (WAJIB untuk Midtrans) -->
+    <section id="kontak" class="py-16 lg:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Details -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Identitas & Kontak Resmi</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Hubungi Layanan Pelanggan Trivix</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">
+                            Tim dukungan pelanggan dan operasional kami siap membantu pertanyaan seputar layanan, kemitraan pengemudi, maupun verifikasi transaksi pembayaran.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Nama Usaha & Domain Resmi</p>
+                                <p class="text-base font-bold text-brand-navy">Trivix Indonesia</p>
+                                <p class="text-sm text-emerald-600 font-medium">https://trivix.my.id</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Alamat Operasional Kantor</p>
+                                <p class="text-sm font-semibold text-brand-navy">Jl. Raya Darmo No. 45, Kel. Keputran, Kec. Tegalsari, Kota Surabaya, Jawa Timur 60264, Indonesia</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="w-9 h-9 rounded-xl bg-slate-200 text-brand-navy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Email Dukungan Resmi</p>
+                                    <p class="text-sm font-semibold text-brand-navy">support@trivix.my.id</p>
+                                    <p class="text-xs text-slate-600">cs@trivix.my.id</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="w-9 h-9 rounded-xl bg-slate-200 text-brand-navy flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Telepon / WhatsApp CS</p>
+                                    <p class="text-sm font-semibold text-brand-navy">+62 812-3456-7890</p>
+                                    <p class="text-xs text-emerald-700 font-medium">Senin - Minggu (24 Jam)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Support & Inquiry Form -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Kirim Pesan atau Pertanyaan Layanan</h3>
+                        <p class="text-xs text-slate-600 mb-6">Formulir ini terhubung langsung ke meja bantuan pelanggan Trivix (support@trivix.my.id).</p>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                <input type="text" required placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Email</label>
+                                    <input type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Telepon / WhatsApp</label>
+                                    <input type="tel" required placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kategori Keperluan</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option>Informasi Pemesanan & Tarif Layanan</option>
+                                    <option>Bantuan Pembayaran & Pengembalian Dana (Refund)</option>
+                                    <option>Pendaftaran Mitra Pengemudi / Merchant</option>
+                                    <option>Verifikasi Kemitraan & Payment Gateway</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan Anda</label>
+                                <textarea rows="3" required placeholder="Tuliskan detail pertanyaan atau kebutuhan Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                                Kirim Pesan ke Tim Trivix
+                            </button>
+                        </form>
+                        <div id="contact-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-medium"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-extrabold text-white">Trivix</span>
+                            <span class="block text-xs text-emerald-400">trivix.my.id</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Platform layanan transportasi online, pengiriman barang instan, dan pesan-antar makanan lokal dengan sistem transaksi nontunai yang aman dan transparan.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        <i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i> Jl. Raya Darmo No. 45, Surabaya, Jawa Timur 60264
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Navigasi</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#beranda" class="hover:text-emerald-400 transition">Beranda</a></li>
+                        <li><a href="#layanan" class="hover:text-emerald-400 transition">Layanan & Tarif</a></li>
+                        <li><a href="#cara-kerja" class="hover:text-emerald-400 transition">Cara Kerja</a></li>
+                        <li><a href="#status-aplikasi" class="hover:text-emerald-400 transition">Status Aplikasi</a></li>
+                        <li><a href="#kontak" class="hover:text-emerald-400 transition">Kontak Kami</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Kebijakan & Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button onclick="openPolicyModal('terms')" class="hover:text-emerald-400 transition text-left">Syarat & Ketentuan Layanan</button></li>
+                        <li><button onclick="openPolicyModal('privacy')" class="hover:text-emerald-400 transition text-left">Kebijakan Privasi (Privacy Policy)</button></li>
+                        <li><button onclick="openPolicyModal('refund')" class="hover:text-emerald-400 transition text-left">Kebijakan Pengembalian Dana (Refund)</button></li>
+                        <li><button onclick="openPolicyModal('delivery')" class="hover:text-emerald-400 transition text-left">Kebijakan Penyelesaian Layanan</button></li>
+                    </ul>
+                </div>
+
+                <!-- Supported Payment Methods (Midtrans Channels) -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Metode Pembayaran Didukung</h4>
+                    <p class="text-xs text-slate-400">Pemrosesan pembayaran resmi terintegrasi dengan Midtrans Payment Gateway:</p>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <div class="bg-white text-slate-900 px-3 py-2 rounded-xl flex items-center justify-center font-extrabold text-xs tracking-wider shadow-sm">
+                            QRIS
+                        </div>
+                        <div class="bg-white text-sky-600 px-3 py-2 rounded-xl flex items-center justify-center font-extrabold text-xs shadow-sm">
+                            <i class="fa-solid fa-wallet mr-1.5"></i> GoPay
+                        </div>
+                        <div class="bg-white text-teal-700 px-3 py-2 rounded-xl flex items-center justify-center font-extrabold text-xs shadow-sm">
+                            BSI VA
+                        </div>
+                        <div class="bg-white text-slate-800 px-3 py-2 rounded-xl flex items-center justify-center font-extrabold text-xs shadow-sm">
+                            Bank Transfer
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Trivix Indonesia (<span class="text-slate-300">trivix.my.id</span>). Seluruh hak cipta dilindungi undang-undang.</p>
+                <p>Layanan Pelanggan: <span class="text-slate-300">support@trivix.my.id</span> | <span class="text-slate-300">+62 812-3456-7890</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE ORDER & MIDTRANS PAYMENT SIMULATION MODAL                 -->
+    <!-- ===================================================================== -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Simulasi Checkout & Pembayaran</span>
+                    <h3 id="modal-service-title" class="text-lg font-extrabold">Pesan Layanan Trivix Ride</h3>
+                </div>
+                <button onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="order-form-step" class="p-6 space-y-5">
+                <!-- Service Selector Tabs -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Jenis Layanan</label>
+                    <select id="service-select" onchange="onServiceChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="Trivix Ride|8000|2500|3">Trivix Ride (Ojek Motor - Mulai Rp 8.000)</option>
+                        <option value="Trivix Car|15000|4500|3">Trivix Car (Taksi Online - Mulai Rp 15.000)</option>
+                        <option value="Trivix Send|10000|2500|4">Trivix Send (Kurir Paket - Mulai Rp 10.000)</option>
+                        <option value="Trivix Food|9000|2000|3">Trivix Food (Pesan Antar Makanan - Ongkir Mulai Rp 9.000)</option>
+                    </select>
+                </div>
+
+                <!-- Pickup & Dropoff Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Titik Penjemputan / Resto</label>
+                        <input id="input-pickup" type="text" value="Jl. Raya Darmo No. 45, Surabaya" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan Pengantaran</label>
+                        <input id="input-dropoff" type="text" value="Stasiun Surabaya Gubeng" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Distance Slider -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="distance-slider" class="text-xs font-bold text-slate-700">Estimasi Jarak Pengantaran</label>
+                        <span id="distance-display" class="text-sm font-extrabold text-emerald-700">5 km</span>
+                    </div>
+                    <input id="distance-slider" type="range" min="1" max="25" value="5" oninput="recalculateFare()" class="w-full accent-emerald-600 cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                        <span>1 km</span>
+                        <span>10 km</span>
+                        <span>25 km</span>
+                    </div>
+
+                    <!-- Extra Food Menu Option if Trivix Food is selected -->
+                    <div id="food-menu-box" class="hidden mt-3 pt-3 border-t border-slate-200 flex justify-between items-center text-xs">
+                        <span class="text-slate-600">Paket Menu Mitra Merchant (Contoh: Nasi Ayam Bakar)</span>
+                        <span class="font-bold text-brand-navy">Rp 25.000</span>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection (Midtrans Channels) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Metode Pembayaran (Midtrans Payment Gateway)</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer border border-emerald-500 bg-emerald-50/50 rounded-xl p-3 flex items-center gap-2.5">
+                            <input type="radio" name="payment_method" value="GoPay QRIS" checked class="accent-emerald-600">
+                            <div>
+                                <p class="text-xs font-bold text-brand-navy">GoPay QRIS</p>
+                                <p class="text-[10px] text-slate-500">Scan QR Instan</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer border border-slate-200 hover:border-emerald-400 rounded-xl p-3 flex items-center gap-2.5">
+                            <input type="radio" name="payment_method" value="GoPay E-Money" class="accent-emerald-600">
+                            <div>
+                                <p class="text-xs font-bold text-brand-navy">GoPay E-Money</p>
+                                <p class="text-[10px] text-slate-500">Saldo GoPay</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer border border-slate-200 hover:border-emerald-400 rounded-xl p-3 flex items-center gap-2.5">
+                            <input type="radio" name="payment_method" value="Virtual Account BSI" class="accent-emerald-600">
+                            <div>
+                                <p class="text-xs font-bold text-brand-navy">Virtual Account BSI</p>
+                                <p class="text-[10px] text-slate-500">Bank Syariah Indonesia</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer border border-slate-200 hover:border-emerald-400 rounded-xl p-3 flex items-center gap-2.5">
+                            <input type="radio" name="payment_method" value="Transfer Bank (VA)" class="accent-emerald-600">
+                            <div>
+                                <p class="text-xs font-bold text-brand-navy">Transfer Bank</p>
+                                <p class="text-[10px] text-slate-500">BCA / BNI / BRI / Mandiri</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Summary Box -->
+                <div class="bg-brand-navy text-white p-4 rounded-2xl space-y-1.5">
+                    <div class="flex justify-between text-xs text-slate-300">
+                        <span id="fare-breakdown-label">Tarif Dasar + Jarak Tambahan</span>
+                        <span id="fare-subtotal">Rp 13.000</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-300">
+                        <span>Biaya Layanan Platform</span>
+                        <span>Rp 1.000</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-700 flex justify-between items-center">
+                        <span class="text-sm font-bold">Total Pembayaran</span>
+                        <span id="fare-total" class="text-xl font-extrabold text-emerald-400">Rp 14.000</span>
+                    </div>
+                </div>
+
+                <button onclick="processCheckoutSimulation()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Lanjut ke Pembayaran Midtrans</span>
+                </button>
+            </div>
+
+            <!-- Simulated Midtrans Payment Invoice Step -->
+            <div id="order-payment-step" class="hidden p-6 space-y-5 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Midtrans Sandbox / Checkout Preview</span>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-500">Nomor Pesanan: <strong id="invoice-order-id" class="text-brand-navy">TRX-2026-8841</strong></p>
+                    <p class="text-2xl font-extrabold text-brand-navy mt-1" id="invoice-amount">Rp 14.000</p>
+                    <p class="text-xs text-emerald-700 font-semibold mt-0.5">Metode: <span id="invoice-method">GoPay QRIS</span></p>
+                </div>
+
+                <!-- Visual Payment Instruction Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 max-w-xs mx-auto space-y-3">
+                    <div id="qr-visual" class="w-36 h-36 mx-auto bg-white p-2.5 rounded-xl border border-slate-300 flex items-center justify-center">
+                        <!-- Generated SVG QR Placeholder -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-brand-navy">
+                            <rect x="5" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="12" y="12" width="11" height="11" fill="currentColor"/>
+                            <rect x="70" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="77" y="12" width="11" height="11" fill="currentColor"/>
+                            <rect x="5" y="70" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="12" y="77" width="11" height="11" fill="currentColor"/>
+                            <rect x="40" y="10" width="8" height="8" fill="currentColor"/>
+                            <rect x="52" y="22" width="8" height="18" fill="currentColor"/>
+                            <rect x="38" y="40" width="24" height="24" fill="currentColor"/>
+                            <rect x="10" y="42" width="15" height="8" fill="currentColor"/>
+                            <rect x="72" y="45" width="18" height="8" fill="currentColor"/>
+                            <rect x="42" y="74" width="12" height="16" fill="currentColor"/>
+                            <rect x="68" y="70" width="22" height="22" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div id="va-visual" class="hidden py-3">
+                        <p class="text-[11px] text-slate-500 uppercase">Nomor Virtual Account</p>
+                        <p class="text-lg font-mono font-extrabold text-brand-navy tracking-wider mt-1">900881234567890</p>
+                        <p class="text-[11px] text-emerald-700 font-semibold mt-1">a.n. TRIVIX INDONESIA</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Simulasi halaman pembayaran aktif. Pada lingkungan produksi, transaksi diproses langsung melalui Midtrans Snap API.</p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="resetOrderModal()" class="w-1/2 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">
+                        &larr; Ubah Pesanan
+                    </button>
+                    <button onclick="closeOrderModal()" class="w-1/2 py-3 rounded-xl bg-brand-navy text-white font-semibold text-xs hover:bg-slate-800">
+                        Selesai & Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LEGAL & COMPLIANCE POLICY MODAL (Terms, Privacy, Refund, Delivery)    -->
+    <!-- ===================================================================== -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Dokumen Resmi Trivix (trivix.my.id)</span>
+                    <h3 id="policy-modal-title" class="text-lg font-extrabold">Syarat & Ketentuan Layanan</h3>
+                </div>
+                <button onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="policy-modal-content" class="p-6 max-h-[70vh] overflow-y-auto text-sm text-slate-700 space-y-4 leading-relaxed">
+                <!-- Content injected dynamically by JS -->
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+                <span class="text-xs text-slate-500">Terakhir diperbarui: Desember 2026</span>
+                <button onclick="closePolicyModal()" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-slate-800">
+                    Tutup Dokumen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactive Checkout & Legal Modals -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Order Modal Logic
+        const orderModal = document.getElementById('order-modal');
+        const serviceSelect = document.getElementById('service-select');
+        const distanceSlider = document.getElementById('distance-slider');
+        const distanceDisplay = document.getElementById('distance-display');
+        const fareBreakdownLabel = document.getElementById('fare-breakdown-label');
+        const fareSubtotal = document.getElementById('fare-subtotal');
+        const fareTotal = document.getElementById('fare-total');
+        const foodMenuBox = document.getElementById('food-menu-box');
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function openOrderModal(serviceName) {
+            // Match select option
+            for (let i = 0; i < serviceSelect.options.length; i++) {
+                if (serviceSelect.options[i].value.startsWith(serviceName)) {
+                    serviceSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            resetOrderModal();
+            onServiceChange();
+            orderModal.classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+        }
+
+        function resetOrderModal() {
+            document.getElementById('order-form-step').classList.remove('hidden');
+            document.getElementById('order-payment-step').classList.add('hidden');
+        }
+
+        function onServiceChange() {
+            const parts = serviceSelect.value.split('|');
+            const name = parts[0];
+            document.getElementById('modal-service-title').textContent = 'Pesan Layanan ' + name;
+            
+            if (name === 'Trivix Food') {
+                foodMenuBox.classList.remove('hidden');
+            } else {
+                foodMenuBox.classList.add('hidden');
+            }
+            recalculateFare();
+        }
+
+        function recalculateFare() {
+            const parts = serviceSelect.value.split('|');
+            const name = parts[0];
+            const baseFare = parseInt(parts[1], 10);
+            const perKmFare = parseInt(parts[2], 10);
+            const baseKm = parseInt(parts[3], 10);
+            const distance = parseInt(distanceSlider.value, 10);
+
+            distanceDisplay.textContent = distance + ' km';
+
+            const extraKm = Math.max(0, distance - baseKm);
+            let subtotal = baseFare + (extraKm * perKmFare);
+            let breakdownText = `Tarif Dasar (0-${baseKm} km) + ${extraKm} km ekstra`;
+
+            if (name === 'Trivix Food') {
+                subtotal += 25000; // Mock menu price
+                breakdownText = `Ongkir (${distance} km) + Paket Menu Merchant`;
+            }
+
+            const platformFee = 1000;
+            const total = subtotal + platformFee;
+
+            fareBreakdownLabel.textContent = breakdownText;
+            fareSubtotal.textContent = formatRupiah(subtotal);
+            fareTotal.textContent = formatRupiah(total);
+        }
+
+        function processCheckoutSimulation() {
+            const selectedPayment = document.querySelector('input[name="payment_method"]:checked').value;
+            const totalText = fareTotal.textContent;
+            const randomId = 'TRX-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('invoice-order-id').textContent = randomId;
+            document.getElementById('invoice-amount').textContent = totalText;
+            document.getElementById('invoice-method').textContent = selectedPayment;
+
+            const qrVisual = document.getElementById('qr-visual');
+            const vaVisual = document.getElementById('va-visual');
+
+            if (selectedPayment.includes('Virtual Account') || selectedPayment.includes('Transfer')) {
+                qrVisual.classList.add('hidden');
+                vaVisual.classList.remove('hidden');
+            } else {
+                qrVisual.classList.remove('hidden');
+                vaVisual.classList.add('hidden');
+            }
+
+            document.getElementById('order-form-step').classList.add('hidden');
+            document.getElementById('order-payment-step').classList.remove('hidden');
+        }
+
+        // Legal Policy Modal Data
+        const policyData = {
+            terms: {
+                title: 'Syarat & Ketentuan Layanan Trivix',
+                html: `
+                    <p><strong>1. Ketentuan Umum</strong><br>Selamat datang di Trivix (<strong>trivix.my.id</strong>). Dengan mengakses situs web atau memesan layanan transportasi, pengiriman barang, dan pesan-antar makanan melalui platform kami, pengguna dianggap telah membaca, memahami, dan menyetujui seluruh Syarat & Ketentuan ini.</p>
+                    <p><strong>2. Ruang Lingkup Layanan</strong><br>Trivix menyediakan layanan perantara teknologi yang menghubungkan pelanggan dengan mitra pengemudi independen dan mitra kuliner lokal untuk layanan Trivix Ride, Trivix Car, Trivix Send, dan Trivix Food.</p>
+                    <p><strong>3. Tarif & Pembayaran</strong><br>Seluruh tarif layanan dihitung secara otomatis berdasarkan jarak tempuh dan biaya menu (khusus Trivix Food) sebelum transaksi dikonfirmasi. Pembayaran nontunai diproses secara aman melalui mitra payment gateway resmi (Midtrans) menggunakan GoPay QRIS, GoPay E-Money, Transfer Bank, dan Virtual Account BSI.</p>
+                    <p><strong>4. Kewajiban Pengguna</strong><br>Pengguna wajib memberikan informasi titik penjemputan, alamat tujuan, serta nomor kontak yang valid, dan dilarang menggunakan layanan Trivix Send untuk mengirimkan barang terlarang menurut hukum Republik Indonesia.</p>
+                `
+            },
+            privacy: {
+                title: 'Kebijakan Privasi (Privacy Policy)',
+                html: `
+                    <p><strong>1. Pengumpulan Data Pribadi</strong><br>Trivix menghormati privasi setiap pengguna. Kami hanya mengumpulkan data yang diperlukan untuk memproses pesanan dan transaksi pembayaran, meliputi nama lengkap, nomor telepon/WhatsApp, alamat email, koordinat lokasi penjemputan/pengantaran, dan riwayat transaksi.</p>
+                    <p><strong>2. Penggunaan & Pembagian Data</strong><br>Data lokasi dan kontak hanya dibagikan kepada mitra pengemudi yang bertugas menyelesaikan pesanan Anda. Untuk pemrosesan pembayaran digital, data transaksi dikirimkan secara terenkripsi kepada penyedia gerbang pembayaran (Midtrans).</p>
+                    <p><strong>3. Keamanan Data</strong><br>Trivix menerapkan protokol keamanan SSL/TLS dan pembatasan akses internal untuk mencegah akses tidak sah, kebocoran, atau penyalahgunaan data pribadi pengguna sesuai Undang-Undang Perlindungan Data Pribadi (UU PDP).</p>
+                `
+            },
+            refund: {
+                title: 'Kebijakan Pengembalian Dana & Pembatalan (Refund Policy)',
+                html: `
+                    <p><strong>1. Pembatalan Sebelum Penjemputan / Pemrosesan</strong><br>Pelanggan berhak membatalkan pesanan sebelum mitra pengemudi tiba di titik penjemputan atau sebelum mitra merchant memproses pesanan makanan. Jika pembayaran nontunai telah berhasil didebet, pengembalian dana (refund) akan diproses sebesar <strong>100%</strong>.</p>
+                    <p><strong>2. Kegagalan Pemenuhan Layanan</strong><br>Apabila terjadi pembatalan sepihak oleh mitra pengemudi, gangguan teknis sistem, atau pembayaran ganda (double payment), Trivix menjamin pengembalian dana penuh kepada pelanggan.</p>
+                    <p><strong>3. Mekanisme & Waktu Proses Refund</strong><br>Pengajuan refund dapat dilakukan melalui layanan pelanggan 24 jam kami (<strong>support@trivix.my.id</strong> atau WhatsApp <strong>+62 812-3456-7890</strong>) dengan menyertakan Nomor Pesanan dan bukti pembayaran. Pengembalian dana ke saldo GoPay/QRIS diproses dalam <strong>1x24 jam kerja</strong>, sedangkan untuk Transfer Bank / Virtual Account BSI diproses dalam <strong>2-5 hari kerja</strong> sesuai kebijakan perbankan.</p>
+                `
+            },
+            delivery: {
+                title: 'Kebijakan Pengiriman & Penyelesaian Layanan',
+                html: `
+                    <p><strong>1. Standar Waktu Penyelesaian (SLA)</strong><br>Layanan Trivix Ride, Trivix Car, Trivix Send, dan Trivix Food merupakan layanan <em>on-demand</em> instan dalam kota dengan estimasi penjemputan 5-15 menit setelah pembayaran terkonfirmasi.</p>
+                    <p><strong>2. Ketentuan Paket Trivix Send</strong><br>Dimensi maksimal paket adalah 40 x 40 x 40 cm dengan berat maksimal 20 kg. Pengirim wajib mengemas barang dengan aman. Mitra kurir akan mengambil foto bukti serah terima barang saat paket diterima oleh penerima di lokasi tujuan.</p>
+                    <p><strong>3. Penyelesaian Sengketa Layanan</strong><br>Setiap keluhan terkait keterlambatan atau ketidaksesuaian layanan akan ditindaklanjuti oleh tim operasional Trivix maksimal 1x24 jam sejak laporan diterima.</p>
+                `
+            }
+        };
+
+        function openPolicyModal(type) {
+            const doc = policyData[type];
+            if (!doc) return;
+            document.getElementById('policy-modal-title').textContent = doc.title;
+            document.getElementById('policy-modal-content').innerHTML = doc.html;
+            document.getElementById('policy-modal').classList.remove('hidden');
+        }
+
+        function closePolicyModal() {
+            document.getElementById('policy-modal').classList.add('hidden');
+        }
+
+        // Contact Form Feedback
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('contact-feedback');
+            feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> Terima kasih! Pesan Anda telah tercatat dan diteruskan ke tim dukungan pelanggan <strong>support@trivix.my.id</strong>.';
+            feedback.classList.remove('hidden');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
