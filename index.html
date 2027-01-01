@@ -380,8 +380,9 @@
                     <div id="bid-panel" class="hidden mt-5 rounded-2xl bg-brand-navy p-4 text-white">
                         <div class="flex items-center justify-between gap-3">
                             <div>
-                                <p class="text-xs text-slate-300">Tarif rekomendasi (nilai titik tengah)</p>
+                                <p class="text-xs text-slate-300">Penawaran Anda</p>
                                 <p id="bid-value" class="text-2xl font-extrabold text-emerald-300">—</p>
+                                <p id="recommended-fare" class="text-[11px] text-slate-300">Tarif rekomendasi: —</p>
                             </div>
                             <div class="flex gap-2">
                                 <button id="decrease-bid" type="button" aria-label="Kurangi tawaran" class="h-11 w-11 rounded-xl bg-white/10 text-xl font-bold hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">−</button>
@@ -807,6 +808,7 @@
         const tripDistance = document.getElementById('trip-distance');
         const bidPanel = document.getElementById('bid-panel');
         const bidValue = document.getElementById('bid-value');
+        const recommendedFareValue = document.getElementById('recommended-fare');
         let selectedService = 'drive';
         let selectedFareRange = null;
         let currentBid = 0;
@@ -858,6 +860,8 @@
                 Math.min(currentBid, selectedFareRange.maximum)
             );
             bidValue.textContent = rupiah(currentBid);
+            recommendedFareValue.textContent =
+                `Tarif rekomendasi: ${rupiah(midpointFare(selectedFareRange))}`;
             document.getElementById('decrease-bid').disabled =
                 currentBid <= selectedFareRange.minimum;
             document.getElementById('increase-bid').disabled =
