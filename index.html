@@ -364,7 +364,7 @@
                     <div id="bid-panel" class="hidden mt-5 rounded-2xl bg-brand-navy p-4 text-white">
                         <div class="flex items-center justify-between gap-3">
                             <div>
-                                <p class="text-xs text-slate-300">Tawaran awal Anda</p>
+                                <p class="text-xs text-slate-300">Penawaran perjalanan</p>
                                 <p id="bid-value" class="text-2xl font-extrabold text-emerald-300">—</p>
                             </div>
                             <div class="flex gap-2">
@@ -372,7 +372,7 @@
                                 <button id="increase-bid" type="button" aria-label="Tambah tawaran" class="h-11 w-11 rounded-xl bg-white/10 text-xl font-bold hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">+</button>
                             </div>
                         </div>
-                        <p id="bid-range" class="text-[11px] text-slate-300 mt-2">Pilih rute untuk melihat batas tawaran.</p>
+                        <p class="text-[11px] text-slate-300 mt-2">Tarif rekomendasi (nilai titik tengah). Sesuaikan dengan tombol + dan −.</p>
                     </div>
                     <p class="text-[11px] leading-relaxed text-slate-500 mt-4">
                         Tarif dasar dan biaya layanan mengikuti fallback lokal area Surabaya di aplikasi, bukan pembacaan tarif live. Jika OSRM tidak tersedia, jarak garis lurus digunakan sebagai fallback. Ini simulasi saja—tidak membuat order atau pembayaran.
@@ -794,7 +794,6 @@
         const tripDistance = document.getElementById('trip-distance');
         const bidPanel = document.getElementById('bid-panel');
         const bidValue = document.getElementById('bid-value');
-        const bidRange = document.getElementById('bid-range');
         let selectedService = 'drive';
         let selectedFareRange = null;
         let currentBid = 0;
@@ -831,6 +830,10 @@
             };
         }
 
+        function midpointFare(range) {
+            return Math.round((range.minimum + range.maximum) / 2);
+        }
+
         function renderBid() {
             if (!selectedFareRange || tripKm <= 0.05) {
                 bidPanel.classList.add('hidden');
@@ -842,8 +845,6 @@
                 Math.min(currentBid, selectedFareRange.maximum)
             );
             bidValue.textContent = rupiah(currentBid);
-            bidRange.textContent =
-                `Batas tawaran: ${rupiah(selectedFareRange.minimum)}–${rupiah(selectedFareRange.maximum)}`;
             document.getElementById('decrease-bid').disabled =
                 currentBid <= selectedFareRange.minimum;
             document.getElementById('increase-bid').disabled =
@@ -878,7 +879,7 @@
             });
 
             if (resetBid && selectedFareRange) {
-                currentBid = selectedFareRange.minimum;
+                currentBid = midpointFare(selectedFareRange);
             }
             renderBid();
         }
@@ -897,7 +898,7 @@
             button.addEventListener('click', () => {
                 selectedService = button.dataset.service;
                 selectedFareRange = fareRangeFor(selectedService, tripKm);
-                currentBid = selectedFareRange.minimum;
+                currentBid = midpointFare(selectedFareRange);
                 renderFareOptions(false);
             });
         });
