@@ -346,53 +346,60 @@
                         <span id="trip-distance" class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">— km</span>
                     </div>
                     <div id="fare-options" class="space-y-2">
-                        <button type="button" data-service="drive" disabled class="fare-option w-full rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60">
-                            <span class="flex items-center gap-3">
+                        <div data-service="drive" class="fare-option flex w-full items-center gap-2 rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-3 transition">
+                            <button type="button" data-service-choice="drive" disabled aria-pressed="true" class="service-choice flex min-w-0 flex-1 items-center gap-3 text-left disabled:cursor-not-allowed">
                                 <span class="text-2xl">🚗</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-bold text-brand-navy">Mobil 4</span>
                                     <span id="meta-drive" class="block text-xs text-slate-500">Hingga 4 penumpang</span>
                                 </span>
-                                <span id="fare-drive" class="font-extrabold text-brand-navy">—</span>
+                            </button>
+                            <span class="flex shrink-0 items-center gap-1">
+                                <button id="decrease-bid-drive" type="button" data-bid-adjust="decrease" data-service="drive" aria-label="Kurangi tawaran Mobil 4" disabled class="bid-adjust hidden h-9 w-9 rounded-lg bg-white text-lg font-bold text-brand-navy shadow-sm disabled:cursor-not-allowed disabled:opacity-40">−</button>
+                                <span class="min-w-20 text-right">
+                                    <span id="fare-drive" class="block whitespace-nowrap font-extrabold text-brand-navy">—</span>
+                                    <span id="price-label-drive" class="block whitespace-nowrap text-[9px] text-slate-500"></span>
+                                </span>
+                                <button id="increase-bid-drive" type="button" data-bid-adjust="increase" data-service="drive" aria-label="Tambah tawaran Mobil 4" disabled class="bid-adjust hidden h-9 w-9 rounded-lg bg-white text-lg font-bold text-brand-navy shadow-sm disabled:cursor-not-allowed disabled:opacity-40">+</button>
                             </span>
-                        </button>
-                        <button type="button" data-service="bike" disabled class="fare-option w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60">
-                            <span class="flex items-center gap-3">
+                        </div>
+                        <div data-service="bike" class="fare-option flex w-full items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white p-3 transition">
+                            <button type="button" data-service-choice="bike" disabled aria-pressed="false" class="service-choice flex min-w-0 flex-1 items-center gap-3 text-left disabled:cursor-not-allowed">
                                 <span class="text-2xl">🏍️</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-bold text-brand-navy">Ride</span>
                                     <span id="meta-bike" class="block text-xs text-slate-500">Motor · 1 penumpang</span>
                                 </span>
-                                <span id="fare-bike" class="font-extrabold text-brand-navy">—</span>
+                            </button>
+                            <span class="flex shrink-0 items-center gap-1">
+                                <button id="decrease-bid-bike" type="button" data-bid-adjust="decrease" data-service="bike" aria-label="Kurangi tawaran Ride" disabled class="bid-adjust hidden h-9 w-9 rounded-lg bg-white text-lg font-bold text-brand-navy shadow-sm disabled:cursor-not-allowed disabled:opacity-40">−</button>
+                                <span class="min-w-20 text-right">
+                                    <span id="fare-bike" class="block whitespace-nowrap font-extrabold text-brand-navy">—</span>
+                                    <span id="price-label-bike" class="block whitespace-nowrap text-[9px] text-slate-500"></span>
+                                </span>
+                                <button id="increase-bid-bike" type="button" data-bid-adjust="increase" data-service="bike" aria-label="Tambah tawaran Ride" disabled class="bid-adjust hidden h-9 w-9 rounded-lg bg-white text-lg font-bold text-brand-navy shadow-sm disabled:cursor-not-allowed disabled:opacity-40">+</button>
                             </span>
-                        </button>
-                        <button type="button" data-service="comfort" disabled class="fare-option w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60">
-                            <span class="flex items-center gap-3">
+                        </div>
+                        <div data-service="comfort" class="fare-option flex w-full items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white p-3 transition">
+                            <button type="button" data-service-choice="comfort" disabled aria-pressed="false" class="service-choice flex min-w-0 flex-1 items-center gap-3 text-left disabled:cursor-not-allowed">
                                 <span class="text-2xl">🚘</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-bold text-brand-navy">Mobil 6</span>
                                     <span id="meta-comfort" class="block text-xs text-slate-500">Hingga 6 penumpang</span>
                                 </span>
-                                <span id="fare-comfort" class="font-extrabold text-brand-navy">—</span>
+                            </button>
+                            <span class="flex shrink-0 items-center gap-1">
+                                <button id="decrease-bid-comfort" type="button" data-bid-adjust="decrease" data-service="comfort" aria-label="Kurangi tawaran Mobil 6" disabled class="bid-adjust hidden h-9 w-9 rounded-lg bg-white text-lg font-bold text-brand-navy shadow-sm disabled:cursor-not-allowed disabled:opacity-40">−</button>
+                                <span class="min-w-20 text-right">
+                                    <span id="fare-comfort" class="block whitespace-nowrap font-extrabold text-brand-navy">—</span>
+                                    <span id="price-label-comfort" class="block whitespace-nowrap text-[9px] text-slate-500"></span>
+                                </span>
+                                <button id="increase-bid-comfort" type="button" data-bid-adjust="increase" data-service="comfort" aria-label="Tambah tawaran Mobil 6" disabled class="bid-adjust hidden h-9 w-9 rounded-lg bg-white text-lg font-bold text-brand-navy shadow-sm disabled:cursor-not-allowed disabled:opacity-40">+</button>
                             </span>
-                        </button>
-                    </div>
-                    <div id="bid-panel" class="hidden mt-5 rounded-2xl bg-brand-navy p-4 text-white">
-                        <div class="flex items-center justify-between gap-3">
-                            <div>
-                                <p class="text-xs text-slate-300">Penawaran Anda</p>
-                                <p id="bid-value" class="text-2xl font-extrabold text-emerald-300">—</p>
-                                <p id="recommended-fare" class="text-[11px] text-slate-300">Tarif rekomendasi: —</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <button id="decrease-bid" type="button" aria-label="Kurangi tawaran" class="h-11 w-11 rounded-xl bg-white/10 text-xl font-bold hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">−</button>
-                                <button id="increase-bid" type="button" aria-label="Tambah tawaran" class="h-11 w-11 rounded-xl bg-white/10 text-xl font-bold hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">+</button>
-                            </div>
                         </div>
-                        <p class="text-[11px] text-slate-300 mt-2">Sesuaikan dengan tombol + dan −.</p>
                     </div>
                     <p class="text-[11px] leading-relaxed text-slate-500 mt-4">
-                        Tarif dasar dan biaya layanan mengikuti fallback lokal area Surabaya di aplikasi, bukan pembacaan tarif live. Jika OSRM tidak tersedia, jarak garis lurus digunakan sebagai fallback. Ini simulasi saja—tidak membuat order atau pembayaran.
+                        Tarif pada layanan terpilih dimulai dari nilai rekomendasi titik tengah dan dapat disesuaikan dengan tombol −/+. Layanan lain menampilkan estimasi tarif. Tarif dasar dan biaya layanan mengikuti fallback lokal area Surabaya di aplikasi, bukan pembacaan tarif live. Jika OSRM tidak tersedia, jarak garis lurus digunakan sebagai fallback. Ini simulasi saja—tidak membuat order atau pembayaran.
                     </p>
                 </div>
             </div>
@@ -803,12 +810,9 @@
         };
         const standardServiceFeeRate = 0.05;
         const rupiahFormatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
-        const fareButtons = [...document.querySelectorAll('.fare-option')];
+        const fareRows = [...document.querySelectorAll('.fare-option')];
         const routeStatus = document.getElementById('route-status');
         const tripDistance = document.getElementById('trip-distance');
-        const bidPanel = document.getElementById('bid-panel');
-        const bidValue = document.getElementById('bid-value');
-        const recommendedFareValue = document.getElementById('recommended-fare');
         let selectedService = 'drive';
         let selectedFareRange = null;
         let currentBid = 0;
@@ -849,44 +853,48 @@
             return Math.round((range.minimum + range.maximum) / 2);
         }
 
-        function renderBid() {
-            if (!selectedFareRange || tripKm <= 0.05) {
-                bidPanel.classList.add('hidden');
-                return;
-            }
-
-            currentBid = Math.max(
-                selectedFareRange.minimum,
-                Math.min(currentBid, selectedFareRange.maximum)
-            );
-            bidValue.textContent = rupiah(currentBid);
-            recommendedFareValue.textContent =
-                `Tarif rekomendasi: ${rupiah(midpointFare(selectedFareRange))}`;
-            document.getElementById('decrease-bid').disabled =
-                currentBid <= selectedFareRange.minimum;
-            document.getElementById('increase-bid').disabled =
-                currentBid >= selectedFareRange.maximum;
-            bidPanel.classList.remove('hidden');
-        }
-
         function renderFareOptions(resetBid) {
             const hasRoute = tripKm > 0.05;
             selectedFareRange = hasRoute
                 ? fareRangeFor(selectedService, tripKm)
                 : null;
 
-            fareButtons.forEach(button => {
-                const service = button.dataset.service;
+            if (resetBid && selectedFareRange) {
+                currentBid = midpointFare(selectedFareRange);
+            }
+
+            fareRows.forEach(row => {
+                const service = row.dataset.service;
                 const selected = service === selectedService;
                 const range = hasRoute ? fareRangeFor(service, tripKm) : null;
-                button.disabled = !hasRoute;
-                button.setAttribute('aria-pressed', String(selected));
-                button.classList.toggle('border-emerald-600', selected);
-                button.classList.toggle('bg-emerald-50', selected);
-                button.classList.toggle('border-slate-200', !selected);
-                button.classList.toggle('bg-white', !selected);
-                document.getElementById(`fare-${service}`).textContent =
-                    range ? rupiah(range.minimum) : '—';
+                const serviceChoice = row.querySelector('.service-choice');
+                const decreaseButton = document.getElementById(`decrease-bid-${service}`);
+                const increaseButton = document.getElementById(`increase-bid-${service}`);
+                const priceLabel = document.getElementById(`price-label-${service}`);
+                serviceChoice.disabled = !hasRoute;
+                serviceChoice.setAttribute('aria-pressed', String(selected));
+                row.classList.toggle('border-emerald-600', selected);
+                row.classList.toggle('bg-emerald-50', selected);
+                row.classList.toggle('border-slate-200', !selected);
+                row.classList.toggle('bg-white', !selected);
+                document.getElementById(`fare-${service}`).textContent = selected
+                    ? rupiah(currentBid)
+                    : range
+                    ? rupiah(range.minimum)
+                    : '—';
+                priceLabel.textContent = selected && hasRoute
+                    ? currentBid === midpointFare(selectedFareRange)
+                        ? 'Rekomendasi'
+                        : 'Penawaran Anda'
+                    : '';
+                decreaseButton.classList.toggle('hidden', !selected || !hasRoute);
+                increaseButton.classList.toggle('hidden', !selected || !hasRoute);
+                decreaseButton.disabled =
+                    !selected || !selectedFareRange
+                    || currentBid <= selectedFareRange.minimum;
+                increaseButton.disabled =
+                    !selected || !selectedFareRange
+                    || currentBid >= selectedFareRange.maximum;
                 const capacity = service === 'bike'
                     ? 'Motor · 1 penumpang'
                     : service === 'drive'
@@ -895,25 +903,20 @@
                 document.getElementById(`meta-${service}`).textContent = capacity;
             });
 
-            if (resetBid && selectedFareRange) {
-                currentBid = midpointFare(selectedFareRange);
-            }
-            renderBid();
         }
 
-        document.getElementById('decrease-bid').addEventListener('click', () => {
-            if (!selectedFareRange) return;
-            currentBid = Math.max(selectedFareRange.minimum, currentBid - 1000);
-            renderBid();
-        });
-        document.getElementById('increase-bid').addEventListener('click', () => {
-            if (!selectedFareRange) return;
-            currentBid = Math.min(selectedFareRange.maximum, currentBid + 1000);
-            renderBid();
-        });
-        fareButtons.forEach(button => {
+        document.querySelectorAll('[data-bid-adjust]').forEach(button => {
             button.addEventListener('click', () => {
-                selectedService = button.dataset.service;
+                if (!selectedFareRange) return;
+                currentBid = button.dataset.bidAdjust === 'decrease'
+                    ? Math.max(selectedFareRange.minimum, currentBid - 1000)
+                    : Math.min(selectedFareRange.maximum, currentBid + 1000);
+                renderFareOptions(false);
+            });
+        });
+        fareRows.forEach(row => {
+            row.querySelector('.service-choice').addEventListener('click', () => {
+                selectedService = row.dataset.service;
                 selectedFareRange = fareRangeFor(selectedService, tripKm);
                 currentBid = midpointFare(selectedFareRange);
                 renderFareOptions(false);
