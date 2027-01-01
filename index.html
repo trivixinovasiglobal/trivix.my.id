@@ -17,6 +17,10 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Leaflet map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -288,64 +292,90 @@
         </div>
     </section>
 
-    <!-- Pratinjau pemesanan, tidak terhubung ke layanan transaksi -->
+    <!-- Simulasi peta dan estimasi tarif, tidak terhubung ke layanan transaksi -->
     <section id="simulasi" class="py-16 lg:py-20 bg-slate-50 border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
                 <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">Demo interaktif · Bukan pemesanan nyata</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Coba pratinjau pemesanan</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Pilih rute dan lihat estimasi tarif</h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    Isi layanan dan rute untuk melihat contoh ringkasan. Demo ini hanya berjalan di browser: tidak membuat pesanan, tidak menghitung tarif resmi, dan tidak memproses pembayaran.
+                    Pilih titik jemput dan tujuan pada peta. Tarif memakai konfigurasi dasar Surabaya yang juga menjadi fallback di aplikasi; tarif aktif di aplikasi dapat berbeda. Simulasi ini tidak membuat pesanan atau pembayaran.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                <form id="order-preview-form" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-                    <div>
-                        <label for="preview-service" class="block text-sm font-semibold text-slate-700 mb-2">Pilih layanan</label>
-                        <select id="preview-service" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <option value="Ride · Motor">Ride · Motor</option>
-                            <option value="Mobil 4 · hingga 4 penumpang">Mobil 4 · hingga 4 penumpang</option>
-                            <option value="Mobil 6 · hingga 6 penumpang">Mobil 6 · hingga 6 penumpang</option>
-                        </select>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto">
+                <div class="lg:col-span-7 bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <button id="choose-pickup" type="button" aria-pressed="true" class="flex-1 rounded-xl border-2 border-emerald-600 bg-emerald-50 px-4 py-3 text-left transition">
+                            <span class="block text-[11px] font-semibold uppercase tracking-wide text-emerald-700">1 · Titik jemput</span>
+                            <span id="pickup-label" class="block mt-1 text-sm font-semibold text-slate-800">Belum dipilih</span>
+                        </button>
+                        <button id="choose-destination" type="button" aria-pressed="false" class="flex-1 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-left transition">
+                            <span class="block text-[11px] font-semibold uppercase tracking-wide text-amber-700">2 · Tujuan</span>
+                            <span id="destination-label" class="block mt-1 text-sm font-semibold text-slate-800">Belum dipilih</span>
+                        </button>
                     </div>
-                    <div>
-                        <label for="preview-pickup" class="block text-sm font-semibold text-slate-700 mb-2">Lokasi penjemputan</label>
-                        <input id="preview-pickup" type="text" maxlength="120" required placeholder="Masukkan lokasi penjemputan" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    </div>
-                    <div>
-                        <label for="preview-destination" class="block text-sm font-semibold text-slate-700 mb-2">Lokasi tujuan</label>
-                        <input id="preview-destination" type="text" maxlength="120" required placeholder="Masukkan lokasi tujuan" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    </div>
-                    <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-navy hover:bg-emerald-700 text-white font-bold text-sm transition">
-                        Tampilkan Pratinjau
-                    </button>
-                </form>
+                    <p id="map-instruction" aria-live="polite" class="text-sm text-slate-600 mb-3">Klik peta untuk menentukan titik jemput.</p>
+                    <div id="ride-map" class="h-72 sm:h-96 rounded-2xl border border-slate-200 overflow-hidden" role="application" aria-label="Peta untuk memilih titik jemput dan tujuan"></div>
+                    <p id="route-status" aria-live="polite" class="text-xs text-slate-500 mt-3">Peta berpusat di Surabaya. Pilih dua titik yang berbeda.</p>
+                    <p class="text-[11px] text-slate-500 mt-2">Peta © OpenStreetMap. Estimasi rute menggunakan OSRM publik. Koordinat pilihan dikirim ke layanan tersebut untuk menghitung rute.</p>
+                </div>
 
-                <div class="bg-brand-navy text-white p-6 sm:p-8 rounded-3xl shadow-sm flex flex-col justify-between">
-                    <div>
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold">
-                            <i class="fa-solid fa-eye"></i> Pratinjau saja
-                        </span>
-                        <h3 id="preview-title" class="text-xl font-bold mt-5">Ringkasan perjalanan</h3>
-                        <p id="preview-message" aria-live="polite" class="text-sm text-slate-300 mt-2">Pilih layanan dan masukkan rute untuk melihat pratinjau di sini.</p>
-                        <dl id="preview-details" class="hidden mt-6 space-y-4 border-t border-slate-700 pt-5 text-sm">
-                            <div>
-                                <dt class="text-slate-400">Layanan</dt>
-                                <dd id="preview-service-result" class="font-semibold mt-1"></dd>
-                            </div>
-                            <div>
-                                <dt class="text-slate-400">Penjemputan</dt>
-                                <dd id="preview-pickup-result" class="font-semibold mt-1 break-words"></dd>
-                            </div>
-                            <div>
-                                <dt class="text-slate-400">Tujuan</dt>
-                                <dd id="preview-destination-result" class="font-semibold mt-1 break-words"></dd>
-                            </div>
-                        </dl>
+                <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Estimasi perjalanan</p>
+                            <h3 class="text-xl font-extrabold text-brand-navy mt-1">Pilih layanan</h3>
+                        </div>
+                        <span id="trip-distance" class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">— km</span>
                     </div>
-                    <p class="text-xs leading-relaxed text-slate-400 mt-8">
-                        Tarif dan ketersediaan sebenarnya ditampilkan melalui aplikasi saat layanan tersedia. Pratinjau ini tidak mengirim data ke Trivix.
+                    <div id="fare-options" class="space-y-2">
+                        <button type="button" data-service="drive" disabled class="fare-option w-full rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60">
+                            <span class="flex items-center gap-3">
+                                <span class="text-2xl">🚗</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block font-bold text-brand-navy">Mobil 4</span>
+                                    <span id="meta-drive" class="block text-xs text-slate-500">Hingga 4 penumpang</span>
+                                </span>
+                                <span id="fare-drive" class="font-extrabold text-brand-navy">—</span>
+                            </span>
+                        </button>
+                        <button type="button" data-service="bike" disabled class="fare-option w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60">
+                            <span class="flex items-center gap-3">
+                                <span class="text-2xl">🏍️</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block font-bold text-brand-navy">Ride</span>
+                                    <span id="meta-bike" class="block text-xs text-slate-500">Motor · 1 penumpang</span>
+                                </span>
+                                <span id="fare-bike" class="font-extrabold text-brand-navy">—</span>
+                            </span>
+                        </button>
+                        <button type="button" data-service="comfort" disabled class="fare-option w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-60">
+                            <span class="flex items-center gap-3">
+                                <span class="text-2xl">🚘</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block font-bold text-brand-navy">Mobil 6</span>
+                                    <span id="meta-comfort" class="block text-xs text-slate-500">Hingga 6 penumpang</span>
+                                </span>
+                                <span id="fare-comfort" class="font-extrabold text-brand-navy">—</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div id="bid-panel" class="hidden mt-5 rounded-2xl bg-brand-navy p-4 text-white">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs text-slate-300">Tawaran awal Anda</p>
+                                <p id="bid-value" class="text-2xl font-extrabold text-emerald-300">—</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="decrease-bid" type="button" aria-label="Kurangi tawaran" class="h-11 w-11 rounded-xl bg-white/10 text-xl font-bold hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">−</button>
+                                <button id="increase-bid" type="button" aria-label="Tambah tawaran" class="h-11 w-11 rounded-xl bg-white/10 text-xl font-bold hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">+</button>
+                            </div>
+                        </div>
+                        <p id="bid-range" class="text-[11px] text-slate-300 mt-2">Pilih rute untuk melihat batas tawaran.</p>
+                    </div>
+                    <p class="text-[11px] leading-relaxed text-slate-500 mt-4">
+                        Tarif dasar dan biaya layanan mengikuti fallback lokal area Surabaya di aplikasi, bukan pembacaan tarif live. Jika OSRM tidak tersedia, jarak garis lurus digunakan sebagai fallback. Ini simulasi saja—tidak membuat order atau pembayaran.
                     </p>
                 </div>
             </div>
@@ -734,22 +764,346 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        const orderPreviewForm = document.getElementById('order-preview-form');
-        orderPreviewForm.addEventListener('submit', event => {
-            event.preventDefault();
+        const fareServices = {
+            drive: {
+                label: 'Mobil 4',
+                baseFare: 15200,
+                minPerKm: 3800,
+                maxPerKm: 6500,
+                regulatoryMaxPerKm: 6500
+            },
+            bike: {
+                label: 'Ride',
+                baseFare: 8000,
+                minPerKm: 2000,
+                maxPerKm: 2500,
+                regulatoryMaxPerKm: 2500
+            },
+            comfort: {
+                label: 'Mobil 6',
+                baseFare: 17480,
+                minPerKm: 4370,
+                maxPerKm: 6500,
+                regulatoryMaxPerKm: 6500
+            }
+        };
+        const standardServiceFeeRate = 0.05;
+        const rupiahFormatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+        const fareButtons = [...document.querySelectorAll('.fare-option')];
+        const routeStatus = document.getElementById('route-status');
+        const tripDistance = document.getElementById('trip-distance');
+        const bidPanel = document.getElementById('bid-panel');
+        const bidValue = document.getElementById('bid-value');
+        const bidRange = document.getElementById('bid-range');
+        let selectedService = 'drive';
+        let selectedFareRange = null;
+        let currentBid = 0;
+        let tripKm = 0;
 
-            const service = document.getElementById('preview-service').value;
-            const pickup = document.getElementById('preview-pickup').value.trim();
-            const destination = document.getElementById('preview-destination').value.trim();
+        function rupiah(amount) {
+            return `Rp ${rupiahFormatter.format(amount)}`;
+        }
 
-            document.getElementById('preview-title').textContent = 'Pratinjau perjalanan';
-            document.getElementById('preview-message').textContent =
-                'Ini hanya simulasi. Pesanan dan pembayaran tidak dibuat.';
-            document.getElementById('preview-service-result').textContent = service;
-            document.getElementById('preview-pickup-result').textContent = pickup;
-            document.getElementById('preview-destination-result').textContent = destination;
-            document.getElementById('preview-details').classList.remove('hidden');
+        function formatKm(km) {
+            return `${km.toFixed(1)} km`;
+        }
+
+        function fareRangeFor(service, km) {
+            const config = fareServices[service];
+            const minimumDriverFare = km <= 4
+                ? config.baseFare
+                : Math.max(config.baseFare, Math.ceil(km * config.minPerKm));
+            const minimumPassengerFare = Math.ceil(
+                minimumDriverFare / (1 - standardServiceFeeRate)
+            );
+            const distanceForMaximum = Math.max(km, 4);
+            const maximumDriverFare = Math.floor(distanceForMaximum * config.maxPerKm);
+            const maximumPassengerFare = Math.floor(
+                distanceForMaximum * config.regulatoryMaxPerKm
+            );
+            const driverFareLimit = Math.floor(
+                maximumDriverFare / (1 - standardServiceFeeRate)
+            );
+
+            return {
+                minimum: minimumPassengerFare,
+                maximum: Math.min(maximumPassengerFare, driverFareLimit)
+            };
+        }
+
+        function renderBid() {
+            if (!selectedFareRange || tripKm <= 0.05) {
+                bidPanel.classList.add('hidden');
+                return;
+            }
+
+            currentBid = Math.max(
+                selectedFareRange.minimum,
+                Math.min(currentBid, selectedFareRange.maximum)
+            );
+            bidValue.textContent = rupiah(currentBid);
+            bidRange.textContent =
+                `Batas tawaran: ${rupiah(selectedFareRange.minimum)}–${rupiah(selectedFareRange.maximum)}`;
+            document.getElementById('decrease-bid').disabled =
+                currentBid <= selectedFareRange.minimum;
+            document.getElementById('increase-bid').disabled =
+                currentBid >= selectedFareRange.maximum;
+            bidPanel.classList.remove('hidden');
+        }
+
+        function renderFareOptions(resetBid) {
+            const hasRoute = tripKm > 0.05;
+            selectedFareRange = hasRoute
+                ? fareRangeFor(selectedService, tripKm)
+                : null;
+
+            fareButtons.forEach(button => {
+                const service = button.dataset.service;
+                const selected = service === selectedService;
+                const range = hasRoute ? fareRangeFor(service, tripKm) : null;
+                button.disabled = !hasRoute;
+                button.setAttribute('aria-pressed', String(selected));
+                button.classList.toggle('border-emerald-600', selected);
+                button.classList.toggle('bg-emerald-50', selected);
+                button.classList.toggle('border-slate-200', !selected);
+                button.classList.toggle('bg-white', !selected);
+                document.getElementById(`fare-${service}`).textContent =
+                    range ? rupiah(range.minimum) : '—';
+                const capacity = service === 'bike'
+                    ? 'Motor · 1 penumpang'
+                    : service === 'drive'
+                    ? 'Hingga 4 penumpang'
+                    : 'Hingga 6 penumpang';
+                document.getElementById(`meta-${service}`).textContent = capacity;
+            });
+
+            if (resetBid && selectedFareRange) {
+                currentBid = selectedFareRange.minimum;
+            }
+            renderBid();
+        }
+
+        document.getElementById('decrease-bid').addEventListener('click', () => {
+            if (!selectedFareRange) return;
+            currentBid = Math.max(selectedFareRange.minimum, currentBid - 1000);
+            renderBid();
         });
+        document.getElementById('increase-bid').addEventListener('click', () => {
+            if (!selectedFareRange) return;
+            currentBid = Math.min(selectedFareRange.maximum, currentBid + 1000);
+            renderBid();
+        });
+        fareButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                selectedService = button.dataset.service;
+                selectedFareRange = fareRangeFor(selectedService, tripKm);
+                currentBid = selectedFareRange.minimum;
+                renderFareOptions(false);
+            });
+        });
+
+        const mapInstruction = document.getElementById('map-instruction');
+        const pickupLabel = document.getElementById('pickup-label');
+        const destinationLabel = document.getElementById('destination-label');
+        const choosePickup = document.getElementById('choose-pickup');
+        const chooseDestination = document.getElementById('choose-destination');
+        let locationMode = 'pickup';
+        let pickupPoint = null;
+        let destinationPoint = null;
+        let pickupMarker = null;
+        let destinationMarker = null;
+        let routeLine = null;
+        let routeRequestVersion = 0;
+        let activeRouteController = null;
+
+        function setLocationMode(mode) {
+            if (mode === 'destination' && !pickupPoint) {
+                routeStatus.textContent = 'Pilih titik jemput terlebih dahulu.';
+                mode = 'pickup';
+            }
+            locationMode = mode;
+            choosePickup.setAttribute('aria-pressed', String(mode === 'pickup'));
+            chooseDestination.setAttribute('aria-pressed', String(mode === 'destination'));
+            choosePickup.classList.toggle('border-emerald-600', mode === 'pickup');
+            choosePickup.classList.toggle('bg-emerald-50', mode === 'pickup');
+            choosePickup.classList.toggle('border-slate-200', mode !== 'pickup');
+            choosePickup.classList.toggle('bg-white', mode !== 'pickup');
+            chooseDestination.classList.toggle('border-emerald-600', mode === 'destination');
+            chooseDestination.classList.toggle('bg-emerald-50', mode === 'destination');
+            chooseDestination.classList.toggle('border-slate-200', mode !== 'destination');
+            chooseDestination.classList.toggle('bg-white', mode !== 'destination');
+            mapInstruction.textContent = mode === 'pickup'
+                ? 'Klik peta untuk menentukan titik jemput.'
+                : 'Klik peta untuk menentukan tujuan.';
+        }
+
+        function haversineKm(from, to) {
+            const radians = value => value * Math.PI / 180;
+            const latitudeDelta = radians(to.lat - from.lat);
+            const longitudeDelta = radians(to.lng - from.lng);
+            const a = Math.sin(latitudeDelta / 2) ** 2
+                + Math.cos(radians(from.lat)) * Math.cos(radians(to.lat))
+                * Math.sin(longitudeDelta / 2) ** 2;
+            return 6371 * 2 * Math.asin(Math.sqrt(a));
+        }
+
+        function coordinateLabel(point) {
+            return `Pin peta (${point.lat.toFixed(5)}, ${point.lng.toFixed(5)})`;
+        }
+
+        function createPinIcon(label, color) {
+            return L.divIcon({
+                className: '',
+                html: `<div style="width:30px;height:30px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 8px #0005;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">${label}</div>`,
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+        }
+
+        if (typeof L === 'undefined') {
+            routeStatus.textContent = 'Peta tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.';
+            mapInstruction.textContent = 'Pustaka peta gagal dimuat.';
+        } else {
+            const map = L.map('ride-map', { scrollWheelZoom: false })
+                .setView([-7.2575, 112.7521], 13);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            function setMarker(point, isPickup) {
+                const options = {
+                    icon: createPinIcon(isPickup ? 'J' : 'T', isPickup ? '#059669' : '#d97706')
+                };
+                if (isPickup) {
+                    if (pickupMarker) pickupMarker.setLatLng(point);
+                    else pickupMarker = L.marker(point, options).addTo(map);
+                    pickupLabel.textContent = coordinateLabel(point);
+                } else {
+                    if (destinationMarker) destinationMarker.setLatLng(point);
+                    else destinationMarker = L.marker(point, options).addTo(map);
+                    destinationLabel.textContent = coordinateLabel(point);
+                }
+            }
+
+            async function updateRoute() {
+                const requestVersion = ++routeRequestVersion;
+                if (activeRouteController) {
+                    activeRouteController.abort();
+                    activeRouteController = null;
+                }
+                if (!pickupPoint || !destinationPoint) {
+                    tripKm = 0;
+                    tripDistance.textContent = '— km';
+                    renderFareOptions(true);
+                    if (routeLine) {
+                        map.removeLayer(routeLine);
+                        routeLine = null;
+                    }
+                    routeStatus.textContent = 'Pilih titik jemput dan tujuan pada peta.';
+                    return;
+                }
+
+                const straightDistance = haversineKm(pickupPoint, destinationPoint);
+                if (straightDistance <= 0.05) {
+                    tripKm = 0;
+                    tripDistance.textContent = formatKm(straightDistance);
+                    renderFareOptions(true);
+                    if (routeLine) {
+                        map.removeLayer(routeLine);
+                        routeLine = null;
+                    }
+                    routeStatus.textContent = 'Pilih titik yang berjarak lebih dari 50 meter.';
+                    return;
+                }
+
+                tripKm = straightDistance;
+                tripDistance.textContent = formatKm(tripKm);
+                renderFareOptions(true);
+                if (routeLine) map.removeLayer(routeLine);
+                routeLine = L.polyline([pickupPoint, destinationPoint], {
+                    color: '#64748b',
+                    weight: 4,
+                    dashArray: '8 8'
+                }).addTo(map);
+                routeStatus.textContent = 'Menghitung rute jalan…';
+
+                const controller = new AbortController();
+                activeRouteController = controller;
+                const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+                const url = 'https://router.project-osrm.org/route/v1/driving/'
+                    + `${pickupPoint.lng},${pickupPoint.lat};${destinationPoint.lng},${destinationPoint.lat}`
+                    + '?overview=full&geometries=geojson&steps=false&alternatives=false';
+
+                try {
+                    const response = await fetch(url, { signal: controller.signal });
+                    if (!response.ok) {
+                        throw new Error(`OSRM returned HTTP ${response.status}.`);
+                    }
+                    const body = await response.json();
+                    const route = body.routes && body.routes[0];
+                    const coordinates = route && route.geometry && route.geometry.coordinates;
+                    const routeKm = route && route.distance / 1000;
+                    if (body.code !== 'Ok'
+                        || !route
+                        || !Array.isArray(coordinates)
+                        || coordinates.length < 2
+                        || !Number.isFinite(routeKm)
+                        || routeKm <= 0.05) {
+                        throw new Error('OSRM did not return a drivable route.');
+                    }
+                    if (requestVersion !== routeRequestVersion) return;
+
+                    const roadPoints = coordinates.map(
+                        ([longitude, latitude]) => [latitude, longitude]
+                    );
+                    if (roadPoints.some(([latitude, longitude]) =>
+                        !Number.isFinite(latitude) || !Number.isFinite(longitude))) {
+                        throw new Error('OSRM returned invalid route coordinates.');
+                    }
+                    tripKm = routeKm;
+                    tripDistance.textContent = formatKm(tripKm);
+                    map.removeLayer(routeLine);
+                    routeLine = L.polyline(roadPoints, {
+                        color: '#059669',
+                        weight: 5
+                    }).addTo(map);
+                    map.fitBounds(routeLine.getBounds(), { padding: [32, 32], maxZoom: 15 });
+                    renderFareOptions(true);
+                    routeStatus.textContent = `Jarak rute jalan: ${formatKm(tripKm)}.`;
+                } catch (error) {
+                    if (requestVersion !== routeRequestVersion) return;
+                    if (error.name !== 'AbortError') {
+                        console.warn('[Trivix preview] Route lookup failed; using straight-line distance.', error);
+                    }
+                    routeLine.setStyle({ color: '#64748b', dashArray: '8 8' });
+                    tripDistance.textContent = formatKm(tripKm);
+                    renderFareOptions(true);
+                    routeStatus.textContent =
+                        `Rute jalan tidak tersedia; memakai jarak garis lurus ${formatKm(tripKm)} seperti fallback aplikasi.`;
+                } finally {
+                    window.clearTimeout(timeoutId);
+                    if (activeRouteController === controller) activeRouteController = null;
+                }
+            }
+
+            map.on('click', event => {
+                const point = { lat: event.latlng.lat, lng: event.latlng.lng };
+                if (locationMode === 'pickup') {
+                    pickupPoint = point;
+                    setMarker(point, true);
+                    if (!destinationPoint) setLocationMode('destination');
+                } else {
+                    destinationPoint = point;
+                    setMarker(point, false);
+                }
+                updateRoute();
+            });
+
+            choosePickup.addEventListener('click', () => setLocationMode('pickup'));
+            chooseDestination.addEventListener('click', () => setLocationMode('destination'));
+            setLocationMode('pickup');
+        }
 
         // Legal Policy Modal Data
         const policyData = {
@@ -768,7 +1122,8 @@
                     <p><strong>1. Data yang digunakan</strong><br>Aplikasi dapat menggunakan data yang diperlukan untuk akun, verifikasi pengguna, lokasi dan perjalanan, serta pencatatan paket, deposit, dan transaksi.</p>
                     <p><strong>2. Tujuan penggunaan</strong><br>Data digunakan untuk menjalankan fitur aplikasi, menghubungkan penumpang dengan driver, mencatat transaksi, serta menanggapi pertanyaan dan kendala pengguna.</p>
                     <p><strong>3. Pembagian data</strong><br>Data yang diperlukan dapat dibagikan kepada pihak yang membantu menjalankan layanan, termasuk mitra driver untuk perjalanan dan Midtrans untuk memproses pembayaran paket atau deposit.</p>
-                    <p><strong>4. Pertanyaan privasi</strong><br>Untuk meminta informasi atau menyampaikan permintaan terkait data pribadi, hubungi <strong>trivix.inovasiglobal@gmail.com</strong>. Jangan mengirimkan kata sandi, PIN, atau kode OTP.</p>
+                    <p><strong>4. Peta pada demo situs</strong><br>Jika pengunjung menggunakan simulasi rute, browser memuat peta dari OpenStreetMap dan mengirim koordinat titik jemput serta tujuan ke layanan OSRM publik untuk menghitung rute. Layanan tersebut menerima permintaan teknis dan data lokasi yang diperlukan; ketentuan privasi penyedia layanan tersebut juga berlaku. Jangan gunakan lokasi sensitif pada simulasi.</p>
+                    <p><strong>5. Pertanyaan privasi</strong><br>Untuk meminta informasi atau menyampaikan permintaan terkait data pribadi, hubungi <strong>trivix.inovasiglobal@gmail.com</strong>. Jangan mengirimkan kata sandi, PIN, atau kode OTP.</p>
                 `
             },
             refund: {
